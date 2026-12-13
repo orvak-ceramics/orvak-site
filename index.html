@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="nojs">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.remove("nojs")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORVAK — Handmade ceramics</title>
+<meta name="description" content="ORVAK: handmade ceramics, designed with an interior designer's eye. No two pieces alike.">
+<meta property="og:title" content="ORVAK">
+<meta property="og:description" content="One of a kind. Edition 01 — coming soon.">
+<meta property="og:image" content="https://orvakceramics.com/og.png"><meta property="og:url" content="https://orvakceramics.com/"><meta property="og:type" content="website">
+<link rel="icon" href="og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--clay:#9C5A3C;--clay-d:#7A4229;--cream:#F1E8DA;--sand:#E7D9C3;--ink:#2A211C;--disp:"Cormorant Garamond",serif;--ui:Manrope,sans-serif}
+html[lang=ar]{--disp:Amiri,serif;--ui:"IBM Plex Sans Arabic",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font-family:var(--ui);background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:0;color:inherit;cursor:pointer}
+.mk path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* preloader */
+#pre{position:fixed;inset:0;z-index:100;background:var(--clay);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--cream)}
+#pre .mk{height:140px}#pre .mk path{stroke:var(--cream);stroke-width:10}
+#pre .w{font-family:"Cormorant Garamond",serif;letter-spacing:.6em;font-size:26px;margin-top:28px;overflow:hidden;padding-left:.6em}
+#pre .w span{display:inline-block}
+#pre .w,.huge,.logo{direction:ltr;unicode-bidi:isolate}
+.nojs #pre{display:none}
+
+/* marquee bar */
+.bar{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;font-size:12px;letter-spacing:.25em;padding:.55rem 0}
+.bar .tr{display:inline-flex;animation:mq 28s linear infinite}
+.bar span{padding:0 2.2rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+html[dir=rtl] .bar .tr{animation-name:mqr}@keyframes mqr{to{transform:translateX(50%)}}
+
+/* header */
+header{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1rem 4vw;background:rgba(241,232,218,.86);backdrop-filter:blur(10px);transition:box-shadow .3s}
+header.sc{box-shadow:0 1px 0 rgba(42,33,28,.1)}
+header .l{display:flex;gap:1.4rem;align-items:center}
+header .r{display:flex;gap:1.2rem;align-items:center;justify-content:flex-end}
+.burger{width:28px;height:18px;position:relative}
+.burger i{position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:.4s cubic-bezier(.7,0,.2,1)}
+.burger i:nth-child(1){top:2px}.burger i:nth-child(2){bottom:2px;right:8px}
+.burger:hover i:nth-child(2){right:0}
+.menu-open .burger i:nth-child(1){top:8px;transform:rotate(45deg)}.menu-open .burger i:nth-child(2){bottom:8px;right:0;transform:rotate(-45deg)}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:"Cormorant Garamond",serif;letter-spacing:.45em;font-size:22px;padding-left:.45em}
+.logo .mk{height:30px}.logo .mk path{stroke:var(--clay);stroke-width:14}
+.navlinks a{font-size:13px;letter-spacing:.12em;text-transform:uppercase;position:relative}
+html[lang=ar] .navlinks a{letter-spacing:0;font-size:15px}
+.navlinks a::after,.ul::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.navlinks a:hover::after,.ul:hover::after{transform:scaleX(1);transform-origin:left}
+.lang{font-size:13px;letter-spacing:.1em;border:1px solid rgba(42,33,28,.3);border-radius:20px;padding:.25rem .7rem}
+.cart{position:relative;display:flex}
+.cart b{position:absolute;top:-6px;right:-8px;background:var(--clay);color:var(--cream);font-size:10px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-weight:500}
+
+/* fullscreen menu */
+#menu{position:fixed;inset:0;z-index:40;background:var(--clay);color:var(--cream);clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.77,0,.18,1);display:flex;flex-direction:column;justify-content:center;padding:0 8vw}
+.menu-open #menu{clip-path:inset(0 0 0 0)}
+.menu-open header{background:var(--clay);color:var(--cream);transition:background .6s,color .6s}.menu-open header .burger i{background:var(--cream)}.menu-open header .logo .mk path{stroke:var(--cream)}.menu-open header .lang{border-color:rgba(241,232,218,.5)}
+#menu a.big{font-family:var(--disp);font-size:clamp(44px,7vw,96px);line-height:1.15;display:block;overflow:hidden}
+#menu a.big span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.77,0,.18,1)}
+.menu-open #menu a.big span{transform:none}
+#menu a.big:nth-child(2) span{transition-delay:.06s}#menu a.big:nth-child(3) span{transition-delay:.12s}#menu a.big:nth-child(4) span{transition-delay:.18s}
+#menu a.big:hover{font-style:italic}
+#menu .sm{margin-top:3rem;display:flex;gap:2rem;font-size:14px;letter-spacing:.15em;opacity:.8}
+
+/* hero */
+.hero{min-height:56vh;display:grid;place-items:center;text-align:center;padding:6vh 6vw 4vh;position:relative;overflow:hidden}
+.hero .kick{font-size:12px;letter-spacing:.35em;color:var(--clay)}
+html[lang=ar] .kick{letter-spacing:.05em;font-size:15px}
+.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(52px,8.5vw,132px);line-height:1;margin:1.2rem 0 1.2rem;letter-spacing:-.01em}
+html[lang=ar] .hero h1{line-height:1.3;font-size:clamp(46px,7.5vw,112px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}.hero h1 .ln>span{display:inline-block}
+.hero h1 em{color:var(--clay)}
+.hero p{font-size:clamp(16px,1.5vw,19px);opacity:.75;max-width:30ch;margin:0 auto}
+.hero .bgmk{position:absolute;height:120vh;top:-10vh;opacity:.07;pointer-events:none}
+.hero .bgmk path{stroke:var(--clay);stroke-width:3}
+.btn{display:inline-flex;align-items:center;gap:.7rem;margin-top:2.4rem;padding:1rem 2rem;border-radius:40px;background:var(--ink);color:var(--cream);font-size:14px;letter-spacing:.1em;position:relative;overflow:hidden;will-change:transform}
+html[lang=ar] .btn{letter-spacing:0;font-size:16px}
+.btn::before{content:"";position:absolute;inset:0;background:var(--clay);transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.btn:hover::before{transform:none}.btn>*{position:relative}
+.btn svg{transition:transform .4s}.btn:hover svg{transform:translateX(4px)}
+html[dir=rtl] .btn svg{transform:scaleX(-1)}html[dir=rtl] .btn:hover svg{transform:scaleX(-1) translateX(4px)}
+.scue{display:none;position:absolute;bottom:3vh;left:50%;width:1px;height:60px;background:rgba(42,33,28,.2);overflow:hidden}
+.scue::after{content:"";position:absolute;left:0;top:-60px;width:1px;height:60px;background:var(--ink);animation:sc 2.2s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes sc{to{top:60px}}
+
+/* shop */
+.shop{padding:4vh 4vw 14vh}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;gap:2rem;flex-wrap:wrap}
+.shead h2{font-family:var(--disp);font-weight:400;font-size:clamp(44px,6vw,92px);line-height:1}
+.shead p{opacity:.65;font-size:16px;max-width:28ch}
+.cats{display:flex;gap:.6rem;margin-bottom:2.4rem;flex-wrap:wrap}
+.cats button{border:1px solid rgba(42,33,28,.25);border-radius:30px;padding:.45rem 1.1rem;font-size:13px;transition:.3s}
+.cats button.on,.cats button:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.p{cursor:pointer}
+.p .im{aspect-ratio:4/5;background:var(--sand);display:grid;place-items:center;position:relative;overflow:hidden;border-radius:4px;transform-style:preserve-3d;transition:background .6s}
+.p:hover .im{background:#E0CDB0}
+.p .im svg{width:72%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.p:hover .im svg{transform:scale(1.06) rotate(-2deg)}
+.p .im svg *{fill:none;stroke:var(--clay);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.p .tag{position:absolute;top:1rem;left:1rem;background:var(--cream);font-size:11px;letter-spacing:.18em;padding:.35rem .7rem;border-radius:20px}
+html[dir=rtl] .p .tag{left:auto;right:1rem}html[lang=ar] .p .tag{letter-spacing:0;font-size:13px}
+.p .ov{position:absolute;left:1rem;right:1rem;bottom:1rem;background:var(--ink);color:var(--cream);text-align:center;padding:.9rem;border-radius:30px;font-size:13px;letter-spacing:.1em;transform:translateY(140%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.p:hover .ov{transform:none}
+.p .meta{display:flex;justify-content:space-between;margin-top:1.1rem;align-items:baseline}
+.p h3{font-family:var(--disp);font-weight:400;font-size:28px}
+.p .num{font-family:"Cormorant Garamond",serif;font-size:14px;opacity:.5;letter-spacing:.2em}
+.p .soon{font-size:13px;opacity:.6;margin-top:.2rem}
+
+/* big marquee */
+.bigmq{overflow:hidden;white-space:nowrap;padding:5vh 0;border-top:1px solid rgba(42,33,28,.12);border-bottom:1px solid rgba(42,33,28,.12)}
+.bigmq .tr{display:inline-block;font-family:"Cormorant Garamond",serif;font-size:clamp(60px,11vw,180px);line-height:1;will-change:transform}
+.bigmq .tr span{padding:0 2.5vw}.bigmq .o{color:transparent;-webkit-text-stroke:1px var(--clay)}.bigmq em{color:var(--clay)}
+
+/* process (horizontal) */
+.proc{background:var(--ink);color:var(--cream);overflow:hidden}
+.proc .track{display:flex;height:100vh;align-items:center;gap:6vw;padding:0 8vw;width:max-content}
+.proc .intro{width:34vw;flex:none}
+.proc .intro h2{font-family:var(--disp);font-weight:400;font-size:clamp(44px,5vw,80px);line-height:1.05}
+.st{flex:none;width:30vw;height:62vh;border:1px solid rgba(241,232,218,.18);border-radius:4px;padding:2.4rem;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.st .n{font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.3em;opacity:.5}
+.st h3{font-family:var(--disp);font-weight:400;font-size:clamp(48px,5vw,84px);line-height:1}
+.st svg{position:absolute;right:-10%;bottom:-10%;width:75%;opacity:.9}
+html[dir=rtl] .st svg{right:auto;left:-10%}
+.st svg *{fill:none;stroke:#D9A47F;stroke-width:1.4;stroke-linecap:round}
+
+/* story */
+.story{background:var(--cream);color:var(--ink);padding:18vh 8vw;display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;align-items:start}
+.story .mkw{position:sticky;top:16vh;height:66vh;display:flex;justify-content:center}
+.story .mkw svg{height:100%;overflow:visible}
+.story .mkw path{fill:none;stroke:var(--clay);stroke-width:1.6;stroke-linecap:round}
+.story .k{font-size:13px;letter-spacing:.3em;color:var(--clay)}
+html[lang=ar] .story .k{letter-spacing:0;font-size:16px}
+.story h2{font-family:var(--disp);font-weight:400;font-size:clamp(44px,5.6vw,92px);line-height:1.08;margin:1.4rem 0 2.6rem}
+.story h2 .ln{display:block;overflow:hidden;padding-bottom:.08em}.story h2 .ln>span{display:inline-block}
+.story h2 em{color:var(--clay)}
+.story p{font-size:clamp(17px,1.3vw,20px);line-height:1.85;max-width:34em;opacity:.85;margin-top:1.5rem}
+.story .sig{font-family:var(--disp);font-size:clamp(24px,2.3vw,36px);line-height:1.3;margin-top:3.4rem;padding-top:2rem;border-top:1px solid rgba(156,90,60,.35);color:var(--clay);max-width:20em}
+@media(max-width:900px){.story{grid-template-columns:1fr;padding:12vh 7vw}.story .mkw{position:relative;top:0;height:34vh}}
+
+/* waitlist */
+.wait{background:var(--clay);color:var(--cream);padding:16vh 6vw;text-align:center;position:relative;overflow:hidden}
+.wait h2{font-family:var(--disp);font-weight:400;font-size:clamp(48px,8vw,130px);line-height:1}
+.wait p{opacity:.8;margin-top:1.2rem;font-size:17px}
+.wait form{display:flex;gap:.8rem;max-width:720px;margin:3rem auto 0;flex-wrap:wrap;justify-content:center}
+.wait input{flex:1 1 200px;font:inherit;font-size:16px;background:transparent;border:0;border-bottom:1px solid rgba(241,232,218,.6);color:var(--cream);padding:.9rem .2rem;outline:none;transition:border-color .3s}
+.wait input:focus{border-color:var(--cream)}
+.wait input::placeholder{color:var(--cream);opacity:.6}
+.wait button{background:var(--cream);color:var(--clay);border-radius:40px;padding:1rem 2.2rem;font-size:14px;letter-spacing:.1em}
+.wait .thanks{display:none;font-family:var(--disp);font-size:40px;margin-top:2.5rem}
+
+footer{background:var(--ink);color:var(--cream);padding:10vh 4vw 3rem;overflow:hidden}
+footer .row{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;font-size:14px;opacity:.75}
+footer .huge{font-family:"Cormorant Garamond",serif;font-size:23vw;line-height:.8;letter-spacing:-.02em;margin-top:8vh;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(241,232,218,.35)}
+footer .huge span{display:inline-block}
+
+/* cart drawer */
+#drawer{position:fixed;top:0;bottom:0;right:0;width:min(420px,92vw);background:var(--cream);z-index:60;transform:translateX(100%);transition:transform .7s cubic-bezier(.77,0,.18,1);padding:2rem;display:flex;flex-direction:column}
+html[dir=rtl] #drawer{right:auto;left:0;transform:translateX(-100%)}
+.cart-open #drawer{transform:none}
+#shade{position:fixed;inset:0;background:rgba(42,33,28,.35);z-index:55;opacity:0;pointer-events:none;transition:opacity .5s}
+.cart-open #shade{opacity:1;pointer-events:auto}
+#drawer .top{display:flex;justify-content:space-between;font-size:14px;letter-spacing:.15em}
+#drawer .empty{margin:auto 0;text-align:center}
+#drawer .empty h4{font-family:var(--disp);font-weight:400;font-size:34px}
+#drawer .empty p{opacity:.65;margin-top:.6rem}
+
+.rv{opacity:0;transform:translateY(40px)}
+.nojs .rv{opacity:1;transform:none}
+
+@media(max-width:900px){
+ .navlinks{display:none}
+ .grid{grid-template-columns:1fr 1fr;gap:1rem}
+ .p h3{font-size:22px}.p .ov{display:none}
+ .proc .track{flex-direction:column;height:auto;width:auto;padding:14vh 6vw;gap:1.2rem;align-items:stretch}
+ .proc .intro,.st{width:auto}.st{height:46vh}
+}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.logo{font-size:18px;letter-spacing:.35em}.logo .mk{height:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#pre{display:none}}
+</style>
+</head>
+<body>
+<div id="pre"><svg class="mk" viewBox="-6 -6 66 222"><path d="M52.5 5.0 L52.4 7.0 L52.4 9.0 L52.2 11.0 L52.0 13.0 L51.8 15.0 L51.6 17.0 L51.3 19.0 L51.1 21.0 L50.8 23.0 L50.5 25.0 L50.2 27.0 L49.9 29.0 L49.6 31.0 L49.2 33.0 L48.8 35.0 L48.4 37.0 L47.9 39.0 L47.5 41.0 L47.0 43.0 L46.5 45.0 L45.9 47.0 L45.4 49.0 L44.9 51.0 L44.4 53.0 L43.8 55.0 L43.1 57.0 L42.6 59.0 L42.0 61.0 L41.4 63.0 L40.6 65.0 L40.0 67.0 L39.3 69.0 L38.6 71.0 L37.7 73.0 L36.8 75.0 L35.7 77.0 L34.6 79.0 L33.3 81.0 L31.9 83.0 L30.4 85.0 L28.7 87.0 L27.0 89.0 L25.2 91.0 L23.5 93.0 L21.7 95.0 L20.0 97.0 L18.3 99.0 L16.6 101.0 L15.1 103.0 L13.8 105.0 L12.4 107.0 L11.1 109.0 L9.9 111.0 L8.9 113.0 L8.1 115.0 L7.5 117.0 L7.0 119.0 L6.7 121.0 L6.6 123.0 L6.6 125.0 L6.7 127.0 L6.9 129.0 L7.3 131.0 L7.8 133.0 L8.4 135.0 L9.1 137.0 L9.9 139.0 L10.7 141.0 L11.6 143.0 L12.6 145.0 L13.5 147.0 L14.5 149.0 L15.5 151.0 L16.5 153.0 L17.6 155.0 L18.6 157.0 L19.7 159.0 L20.8 161.0 L21.9 163.0 L22.9 165.0 L24.0 167.0 L24.9 169.0 L25.9 171.0 L26.9 173.0 L27.7 175.0 L28.5 177.0 L29.3 179.0 L30.0 181.0 L30.6 183.0 L31.2 185.0 L31.8 187.0 L32.3 189.0 L32.9 191.0 L33.3 193.0 L33.7 195.0 L34.1 197.0 L34.4 199.0 L34.6 201.0 L34.9 203.0"/></svg><div class="w"><span>O</span><span>R</span><span>V</span><span>A</span><span>K</span></div></div>
+
+<div class="bar"><div class="tr" id="mq1"></div></div>
+<header id="hd">
+  <div class="l">
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+    <nav class="navlinks"><a href="#shop" data-t="nav_shop"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#story" data-t="nav_story"></a></nav>
+  </div>
+  <a class="logo" href="#"><svg class="mk" viewBox="-6 -6 66 222"><path d="M52.5 5.0 L52.4 7.0 L52.4 9.0 L52.2 11.0 L52.0 13.0 L51.8 15.0 L51.6 17.0 L51.3 19.0 L51.1 21.0 L50.8 23.0 L50.5 25.0 L50.2 27.0 L49.9 29.0 L49.6 31.0 L49.2 33.0 L48.8 35.0 L48.4 37.0 L47.9 39.0 L47.5 41.0 L47.0 43.0 L46.5 45.0 L45.9 47.0 L45.4 49.0 L44.9 51.0 L44.4 53.0 L43.8 55.0 L43.1 57.0 L42.6 59.0 L42.0 61.0 L41.4 63.0 L40.6 65.0 L40.0 67.0 L39.3 69.0 L38.6 71.0 L37.7 73.0 L36.8 75.0 L35.7 77.0 L34.6 79.0 L33.3 81.0 L31.9 83.0 L30.4 85.0 L28.7 87.0 L27.0 89.0 L25.2 91.0 L23.5 93.0 L21.7 95.0 L20.0 97.0 L18.3 99.0 L16.6 101.0 L15.1 103.0 L13.8 105.0 L12.4 107.0 L11.1 109.0 L9.9 111.0 L8.9 113.0 L8.1 115.0 L7.5 117.0 L7.0 119.0 L6.7 121.0 L6.6 123.0 L6.6 125.0 L6.7 127.0 L6.9 129.0 L7.3 131.0 L7.8 133.0 L8.4 135.0 L9.1 137.0 L9.9 139.0 L10.7 141.0 L11.6 143.0 L12.6 145.0 L13.5 147.0 L14.5 149.0 L15.5 151.0 L16.5 153.0 L17.6 155.0 L18.6 157.0 L19.7 159.0 L20.8 161.0 L21.9 163.0 L22.9 165.0 L24.0 167.0 L24.9 169.0 L25.9 171.0 L26.9 173.0 L27.7 175.0 L28.5 177.0 L29.3 179.0 L30.0 181.0 L30.6 183.0 L31.2 185.0 L31.8 187.0 L32.3 189.0 L32.9 191.0 L33.3 193.0 L33.7 195.0 L34.1 197.0 L34.4 199.0 L34.6 201.0 L34.9 203.0"/></svg>ORVAK</a>
+  <div class="r">
+    <button class="lang" id="lang"></button>
+    <a href="https://www.instagram.com/orvak.ceramics/" aria-label="Instagram" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+    <button class="cart" id="cartBtn" aria-label="Cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>0</b></button>
+  </div>
+</header>
+
+<div id="menu">
+  <a class="big" href="#shop"><span data-t="m_shop"></span></a>
+  <a class="big" href="#shop"><span data-t="m_ed"></span></a>
+  <a class="big" href="#story"><span data-t="m_story"></span></a>
+  <a class="big" href="#wait"><span data-t="m_wait"></span></a>
+  <div class="sm"><a href="https://www.instagram.com/orvak.ceramics/" target="_blank" rel="noopener">INSTAGRAM</a><span>© 2026 ORVAK</span></div>
+</div>
+
+<section class="hero">
+  <svg class="bgmk mk" viewBox="-6 -6 66 222" aria-hidden="true"><path d="M52.5 5.0 L52.4 7.0 L52.4 9.0 L52.2 11.0 L52.0 13.0 L51.8 15.0 L51.6 17.0 L51.3 19.0 L51.1 21.0 L50.8 23.0 L50.5 25.0 L50.2 27.0 L49.9 29.0 L49.6 31.0 L49.2 33.0 L48.8 35.0 L48.4 37.0 L47.9 39.0 L47.5 41.0 L47.0 43.0 L46.5 45.0 L45.9 47.0 L45.4 49.0 L44.9 51.0 L44.4 53.0 L43.8 55.0 L43.1 57.0 L42.6 59.0 L42.0 61.0 L41.4 63.0 L40.6 65.0 L40.0 67.0 L39.3 69.0 L38.6 71.0 L37.7 73.0 L36.8 75.0 L35.7 77.0 L34.6 79.0 L33.3 81.0 L31.9 83.0 L30.4 85.0 L28.7 87.0 L27.0 89.0 L25.2 91.0 L23.5 93.0 L21.7 95.0 L20.0 97.0 L18.3 99.0 L16.6 101.0 L15.1 103.0 L13.8 105.0 L12.4 107.0 L11.1 109.0 L9.9 111.0 L8.9 113.0 L8.1 115.0 L7.5 117.0 L7.0 119.0 L6.7 121.0 L6.6 123.0 L6.6 125.0 L6.7 127.0 L6.9 129.0 L7.3 131.0 L7.8 133.0 L8.4 135.0 L9.1 137.0 L9.9 139.0 L10.7 141.0 L11.6 143.0 L12.6 145.0 L13.5 147.0 L14.5 149.0 L15.5 151.0 L16.5 153.0 L17.6 155.0 L18.6 157.0 L19.7 159.0 L20.8 161.0 L21.9 163.0 L22.9 165.0 L24.0 167.0 L24.9 169.0 L25.9 171.0 L26.9 173.0 L27.7 175.0 L28.5 177.0 L29.3 179.0 L30.0 181.0 L30.6 183.0 L31.2 185.0 L31.8 187.0 L32.3 189.0 L32.9 191.0 L33.3 193.0 L33.7 195.0 L34.1 197.0 L34.4 199.0 L34.6 201.0 L34.9 203.0"/></svg>
+  <div>
+    <div class="kick" data-t="kick"></div>
+    <h1 id="h1"></h1>
+    <p data-t="hero_p"></p>
+    <a class="btn mag" href="#wait"><span data-t="cta"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="scue"></div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="shead rv"><h2>Edition 01</h2><p data-t="shop_p"></p></div>
+  <div class="cats rv" id="cats"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="bigmq"><div class="tr" id="mq2"></div></div>
+
+<section class="proc" id="process">
+  <div class="track" id="track">
+    <div class="intro"><h2 data-t="proc_h"></h2></div>
+    <div class="st"><span class="n">01</span><h3 data-t="s1"></h3><svg viewBox="0 0 200 200"><path class="dr" d="M40 120c0-40 30-62 62-62s58 22 58 58-26 52-60 52-60-18-60-48z"/></svg></div>
+    <div class="st"><span class="n">02</span><h3 data-t="s2"></h3><svg viewBox="0 0 200 200"><path class="dr" d="M60 180V90c0-10 14-10 14 0v40M74 120V70c0-10 14-10 14 0v60M88 120V64c0-10 14-10 14 0v66M102 124V78c0-10 14-10 14 0v70c0 22-14 34-34 34s-30-8-38-24l-18-30c-5-9 6-16 13-9l17 18"/></svg></div>
+    <div class="st"><span class="n">03</span><h3 data-t="s3"></h3><svg viewBox="0 0 200 200"><path class="dr" d="M100 30c10 30 40 44 40 86a40 40 0 0 1-80 0c0-22 12-32 18-46 4 14 10 20 16 22-4-24 0-44 6-62z"/></svg></div>
+    <div class="st"><span class="n">04</span><h3 data-t="s4"></h3><svg viewBox="0 0 200 200"><ellipse class="dr" cx="100" cy="120" rx="80" ry="26"/><ellipse class="dr" cx="100" cy="116" rx="48" ry="14"/></svg></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="mkw" aria-hidden="true"><svg viewBox="-6 -6 66 222"><path id="stmk" d="M52.5 5.0 L52.4 7.0 L52.4 9.0 L52.2 11.0 L52.0 13.0 L51.8 15.0 L51.6 17.0 L51.3 19.0 L51.1 21.0 L50.8 23.0 L50.5 25.0 L50.2 27.0 L49.9 29.0 L49.6 31.0 L49.2 33.0 L48.8 35.0 L48.4 37.0 L47.9 39.0 L47.5 41.0 L47.0 43.0 L46.5 45.0 L45.9 47.0 L45.4 49.0 L44.9 51.0 L44.4 53.0 L43.8 55.0 L43.1 57.0 L42.6 59.0 L42.0 61.0 L41.4 63.0 L40.6 65.0 L40.0 67.0 L39.3 69.0 L38.6 71.0 L37.7 73.0 L36.8 75.0 L35.7 77.0 L34.6 79.0 L33.3 81.0 L31.9 83.0 L30.4 85.0 L28.7 87.0 L27.0 89.0 L25.2 91.0 L23.5 93.0 L21.7 95.0 L20.0 97.0 L18.3 99.0 L16.6 101.0 L15.1 103.0 L13.8 105.0 L12.4 107.0 L11.1 109.0 L9.9 111.0 L8.9 113.0 L8.1 115.0 L7.5 117.0 L7.0 119.0 L6.7 121.0 L6.6 123.0 L6.6 125.0 L6.7 127.0 L6.9 129.0 L7.3 131.0 L7.8 133.0 L8.4 135.0 L9.1 137.0 L9.9 139.0 L10.7 141.0 L11.6 143.0 L12.6 145.0 L13.5 147.0 L14.5 149.0 L15.5 151.0 L16.5 153.0 L17.6 155.0 L18.6 157.0 L19.7 159.0 L20.8 161.0 L21.9 163.0 L22.9 165.0 L24.0 167.0 L24.9 169.0 L25.9 171.0 L26.9 173.0 L27.7 175.0 L28.5 177.0 L29.3 179.0 L30.0 181.0 L30.6 183.0 L31.2 185.0 L31.8 187.0 L32.3 189.0 L32.9 191.0 L33.3 193.0 L33.7 195.0 L34.1 197.0 L34.4 199.0 L34.6 201.0 L34.9 203.0"/></svg></div>
+  <div class="tx">
+    <div class="k rv" data-t="st_k"></div>
+    <h2 id="sth"></h2>
+    <p class="rv" data-t="st_p1"></p>
+    <p class="rv" data-t="st_p2"></p>
+    <p class="rv" data-t="st_p3"></p>
+    <p class="rv" data-t="st_p4"></p>
+    <div class="sig rv" data-t="st_sig"></div>
+  </div>
+</section>
+
+<section class="wait" id="wait">
+  <h2 class="rv" data-t="w_h"></h2>
+  <p class="rv" data-t="w_p"></p>
+  <form id="f" class="rv">
+    <input name="name" required autocomplete="name" data-ph="ph_name">
+    <input name="phone" type="tel" required autocomplete="tel" pattern="[0-9+ ]{8,16}" data-ph="ph_phone">
+    <button type="submit" class="mag" data-t="w_btn"></button>
+  </form>
+  <div class="thanks" id="thx" data-t="w_thx"></div>
+</section>
+
+<footer>
+  <div class="row"><span data-t="f_tag"></span><a class="ul" style="position:relative" href="https://www.instagram.com/orvak.ceramics/" target="_blank" rel="noopener">Instagram ↗</a><span>© 2026 ORVAK</span></div>
+  <div class="huge" id="huge">ORVAK</div>
+</footer>
+
+<div id="shade"></div>
+<aside id="drawer"><div class="top"><span data-t="cart"></span><button id="cartX">✕</button></div><div class="empty"><h4 data-t="cart_h"></h4><p data-t="cart_p"></p><a class="btn" href="#wait" id="cartGo"><span data-t="cta"></span></a></div></aside>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+const T={
+en:{nav_shop:"Shop",nav_story:"Our story",m_shop:"Shop",m_ed:"Edition 01",m_story:"Our story",m_wait:"Waitlist",kick:"HANDMADE CERAMICS · EDITION 01",
+h1:["One of","<em>a kind.</em>"],hero_p:"Handmade ceramics, designed with an interior designer's eye.",cta:"Join the waitlist",
+shop_p:"For the table, the gathering, and the gift.",cats:["All","Plates","Bowls","Mugs"],soon:"Coming soon",notify:"Notify me",name_soon:"Name revealed soon",
+items:["The Plate","The Bowl","The Mug"],mq:["HANDMADE","ONE OF A KIND","LIMITED EDITION","DESIGNED, NOT MASS-MADE"],big:["Handmade","<em>one of a kind</em>"],
+proc_h:"From clay to your table.",s1:"Clay",s2:"Hands",s3:"Fire",s4:"Your table",
+w_h:"Edition 01 is coming.",w_p:"Leave your number and we'll tell you first.",ph_name:"Your name",ph_phone:"WhatsApp number",w_btn:"Notify me",w_thx:"You're on the list.",
+st_k:"OUR STORY",st_h:["Made to be","<em>lived with.</em>"],
+st_p1:"Orvak began with an interior designer. For years he chose every detail of the homes he designed, and kept looking for ceramics that completed a room, not just a table. He couldn't find them, so he decided to make them.",
+st_p2:"Every piece is shaped by hand, and no two are alike. You'll see small differences in form, glaze and colour. That isn't a flaw; it's what makes the piece yours.",
+st_p3:"Our mark is the trace a thumb leaves in clay as it's shaped: the trace of the hand that made the piece.",
+st_p4:"We work in small editions, one after another, and every piece has a name and a number.",
+st_sig:"Orvak. Handmade ceramics, designed through an interior designer's eye.",
+f_tag:"Handmade ceramics, one of a kind.",cart:"CART",cart_h:"Your cart is empty.",cart_p:"Edition 01 opens soon.",langBtn:"ع"},
+ar:{nav_shop:"المتجر",nav_story:"حكايتنا",m_shop:"المتجر",m_ed:"الإصدار الأول",m_story:"حكايتنا",m_wait:"قايمة الانتظار",kick:"فخار مصنوع باليد · الإصدار الأول",
+h1:["مفيش قطعتين","<em>زي بعض.</em>"],hero_p:"فخار مصنوع باليد، ومتصمم بعين مصمم ديكور.",cta:"انضم لقايمة الانتظار",
+shop_p:"للسفرة، وللعزومة، وللهدية.",cats:["الكل","أطباق","بولات","مجات"],soon:"قريباً",notify:"عرّفني أول ما ينزل",name_soon:"اسمه هيتعلن قريب",
+items:["الطبق","البولة","المج"],mq:["مصنوع باليد","مفيش قطعتين زي بعض","إصدار محدود","متصمم، مش مصنوع بالآلاف"],big:["مصنوع باليد","<em>قطعة واحدة بس</em>"],
+proc_h:"من الطين لسفرتك.",s1:"طين",s2:"إيد",s3:"نار",s4:"سفرتك",
+w_h:"الإصدار الأول قرب.",w_p:"سيب رقمك، وهنقولك قبل أي حد.",ph_name:"اسمك",ph_phone:"رقم الواتساب",w_btn:"عرّفني",w_thx:"اسمك في القايمة.",
+st_k:"حكايتنا",st_h:["اتعملت","<em>عشان تعيش معاك.</em>"],
+st_p1:"أورفاك بدأت من مصمم ديكور. سنين وهو بيختار لكل بيت تفاصيله، وكان دايمًا بيدوّر على قطعة فخار تكمّل المكان، مش بس تتحط على السفرة. ملقاهاش، فقرر يعملها.",
+st_p2:"كل قطعة بتتشكل باليد، ومفيش قطعتين زي بعض. هتلاقي فرق بسيط في الشكل وفي الطلا وفي اللون. ده مش عيب، ده اللي بيخليها بتاعتك انت.",
+st_p3:"العلامة بتاعتنا هي الأثر اللي بيسيبه الصباع في الطين وهو بيتشكل. أثر الإيد اللي عملت القطعة.",
+st_p4:"بنشتغل بكميات صغيرة، إصدار ورا إصدار، وكل قطعة ليها اسم ورقم.",
+st_sig:"أورفاك. فخار مصنوع باليد، ومتصمم بعين مصمم ديكور.",
+f_tag:"فخار مصنوع باليد، قطعة واحدة بس.",cart:"السلة",cart_h:"السلة فاضية.",cart_p:"الإصدار الأول قريب.",langBtn:"EN"}};
+const ART=[
+ '<svg viewBox="0 0 200 200"><ellipse class="dr" cx="100" cy="104" rx="86" ry="34"/><ellipse class="dr" cx="100" cy="99" rx="54" ry="19"/><path class="dr" d="M24 112c18 14 48 22 76 22s58-8 76-22"/></svg>',
+ '<svg viewBox="0 0 200 200"><ellipse class="dr" cx="100" cy="78" rx="74" ry="18"/><path class="dr" d="M26 78c4 56 34 82 74 82s70-26 74-82"/><path class="dr" d="M78 160c0 8 10 12 22 12s22-4 22-12"/></svg>',
+ '<svg viewBox="0 0 200 200"><ellipse class="dr" cx="92" cy="50" rx="44" ry="10"/><path class="dr" d="M48 50l5 100c12 10 66 10 78 0l5-100"/><path class="dr" d="M135 76c26 0 32 14 30 30-3 18-18 26-34 24"/></svg>'];
+const CAT=[1,2,3];
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSd__GC4pW5sECyb_TghhNLITy3qzJ0-zvfbpvzvvKkv1pjT7A/formResponse';
+let L=localStorage.getItem('orvak_lang')||((navigator.languages||[navigator.language||'en'])[0].toLowerCase().startsWith('ar')?'ar':'en');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function render(){
+ const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ $$('[data-t]').forEach(e=>e.innerHTML=t[e.dataset.t]);$$('[data-ph]').forEach(e=>e.placeholder=t[e.dataset.ph]);
+ $('#lang').textContent=t.langBtn;document.title=L==='ar'?'أورفاك ORVAK — فخار مصنوع باليد':'ORVAK — Handmade ceramics';
+ $('#h1').innerHTML=t.h1.map(x=>`<span class="ln"><span>${x}</span></span>`).join('');
+ $('#sth').innerHTML=t.st_h.map(x=>`<span class="ln"><span>${x}</span></span>`).join('');
+ const m=t.mq.map(x=>`<span>${x}</span><span>·</span>`).join('');$('#mq1').innerHTML=m+m+m+m;
+ const b=t.big.map((x,i)=>`<span class="${i?'':'o'}">${x}</span><span>—</span>`).join('');$('#mq2').innerHTML=b+b+b;
+ $('#cats').innerHTML=t.cats.map((c,i)=>`<button class="${i?'':'on'}" data-c="${i}">${c}</button>`).join('');
+ $('#grid').innerHTML=t.items.map((n,i)=>`<a class="p" href="#wait" data-c="${CAT[i]}"><div class="im"><span class="tag">${t.soon}</span>${ART[i]}<span class="ov">${t.notify}</span></div><div class="meta"><h3>${n}</h3><span class="num">0${i+1}</span></div><div class="soon">${t.name_soon}</div></a>`).join('');
+ $$('#cats button').forEach(bt=>bt.onclick=()=>{$$('#cats button').forEach(x=>x.classList.toggle('on',x===bt));const c=+bt.dataset.c;$$('.p').forEach(p=>{const show=!c||+p.dataset.c===c;if(window.gsap){gsap.to(p,{autoAlpha:show?1:.18,scale:show?1:.97,duration:.5})}else p.style.opacity=show?1:.18})});
+}
+render();
+$('#lang').onclick=()=>{L=L==='ar'?'en':'ar';localStorage.setItem('orvak_lang',L);location.reload()};
+const body=document.body;
+$('#burger').onclick=()=>body.classList.toggle('menu-open');
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>body.classList.remove('menu-open')));
+const cartT=v=>body.classList.toggle('cart-open',v);$('#cartBtn').onclick=()=>cartT(true);$('#cartX').onclick=$('#shade').onclick=$('#cartGo').onclick=()=>cartT(false);
+$('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new URLSearchParams();
+ d.append('entry.1075824678',f.elements.name.value.trim());d.append('entry.891136209',f.elements.phone.value.trim());
+ fetch(FORM,{method:'POST',mode:'no-cors',body:d}).finally(()=>{f.style.display='none';$('#thx').style.display='block';if(window.gsap)gsap.from('#thx',{y:30,autoAlpha:0,duration:1,ease:'expo.out'})})});
+addEventListener('scroll',()=>$('#hd').classList.toggle('sc',scrollY>10),{passive:true});
+
+/* motion — everything above works without these libraries */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.gsap&&window.ScrollTrigger&&!reduce){
+ gsap.registerPlugin(ScrollTrigger);
+ if(window.Lenis){const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length>1){e.preventDefault();lenis.scrollTo(h,{offset:-70,duration:1.6})}}));}
+ const dash=el=>{const n=el.getTotalLength?el.getTotalLength():400;gsap.set(el,{strokeDasharray:n,strokeDashoffset:n});return n};
+ gsap.from('#sth .ln>span',{yPercent:110,stagger:.12,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'#sth',start:'top 85%',refreshPriority:-1}});
+ {const m=$('#stmk');dash(m);gsap.to(m,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#story',start:'top 70%',end:'bottom 85%',scrub:1,refreshPriority:-1}})}
+ // preloader: the mark draws itself, letters rise, curtain lifts
+ const pp=$('#pre path');dash(pp);
+ const tl=gsap.timeline({defaults:{ease:'expo.inOut'}});
+ tl.to(pp,{strokeDashoffset:0,duration:1.4,ease:'power2.inOut'})
+   .from('#pre .w span',{yPercent:110,stagger:.06,duration:.9,ease:'expo.out'},'-=.6')
+   .to('#pre',{yPercent:-100,duration:1.1},'+=.25')
+   .from('.hero .ln>span',{yPercent:110,stagger:.12,duration:1.3,ease:'expo.out'},'-=.55')
+   .from(['.hero .kick','.hero p','.hero .btn'],{y:24,autoAlpha:0,stagger:.1,duration:1,ease:'expo.out'},'-=1')
+   .from('.hero .bgmk',{scale:.85,autoAlpha:0,duration:2,ease:'power2.out'},'-=1.2')
+   .set('#pre',{display:'none'});
+ gsap.to('.hero .bgmk',{yPercent:18,rotate:4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ // reveals
+ $$('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 96%'}}));
+ gsap.from('.p',{y:80,autoAlpha:0,stagger:.12,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:'#grid',start:'top 98%'}});
+ // product drawings draw themselves
+ $$('.p .dr').forEach(p=>{dash(p);gsap.to(p,{strokeDashoffset:0,duration:2.2,ease:'power2.inOut',scrollTrigger:{trigger:p.closest('.p'),start:'top 95%'}})});
+ // 3D tilt on product images
+ $$('.p .im').forEach(im=>{im.addEventListener('mousemove',e=>{const r=im.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to(im,{rotateY:x*8,rotateX:-y*8,transformPerspective:900,duration:.6})});im.addEventListener('mouseleave',()=>gsap.to(im,{rotateY:0,rotateX:0,duration:.8}))});
+ // marquee moves with scroll
+ const dir=L==='ar'?1:-1;gsap.to('#mq2',{xPercent:25*dir,ease:'none',scrollTrigger:{trigger:'.bigmq',start:'top bottom',end:'bottom top',scrub:.6}});
+ // magnetic buttons
+ $$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.5})});b.addEventListener('mouseleave',()=>gsap.to(b,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'}))});
+ // horizontal process on desktop
+ const mm=gsap.matchMedia();
+ mm.add('(min-width: 901px)',()=>{const tr=$('#track'),dist=()=>tr.scrollWidth-innerWidth;
+  const h=gsap.to(tr,{x:()=>dist()*dir,ease:'none',scrollTrigger:{trigger:'.proc',pin:true,scrub:1,end:()=>'+='+dist(),invalidateOnRefresh:true}});
+  $$('.st .dr').forEach(p=>{dash(p);gsap.to(p,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:p.closest('.st'),containerAnimation:h,start:'left 85%',end:'left 35%',scrub:true}})});});
+ mm.add('(max-width: 900px)',()=>{$$('.st .dr').forEach(p=>{dash(p);gsap.to(p,{strokeDashoffset:0,duration:2,ease:'power2.inOut',scrollTrigger:{trigger:p.closest('.st'),start:'top 75%'}})});});
+ // footer wordmark rises letter by letter
+ $('#huge').innerHTML=[...'ORVAK'].map(c=>`<span>${c}</span>`).join('');
+ gsap.from('#huge span',{yPercent:100,stagger:.07,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'footer',start:'top 70%'}});
+}else{document.querySelectorAll('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});const pr=$('#pre');if(pr)pr.style.display='none'}
+</script>
+</body>
+</html>
