@@ -205,6 +205,14 @@ html[dir=rtl] #drawer{right:auto;left:0;transform:translateX(-100%)}
 #pvX{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;background:var(--cream);font-size:16px;z-index:2}
 html[dir=rtl] #pvX{right:auto;left:1rem}
 @media(max-width:760px){#pv .box{grid-template-columns:1fr}#pv .im{aspect-ratio:auto;height:38vh}#pv .info{padding:1.8rem 1.5rem 2rem}}
+#pol{position:fixed;inset:0;z-index:75;display:grid;place-items:center;background:rgba(42,33,28,.45);opacity:0;pointer-events:none;transition:opacity .45s}
+.pol-open #pol{opacity:1;pointer-events:auto}
+#pol .box{background:var(--cream);color:var(--ink);width:min(640px,92vw);max-height:86vh;overflow:auto;border-radius:6px;padding:3rem 2.6rem;position:relative}
+#pol h3{font-family:var(--disp);font-weight:400;font-size:clamp(32px,3.4vw,44px);margin-bottom:1.4rem}
+#pol h4{font-size:15px;letter-spacing:.08em;color:var(--clay);margin:1.4rem 0 .4rem}html[lang=ar] #pol h4{letter-spacing:0;font-size:17px}
+#pol p{line-height:1.8;opacity:.85}
+#polX{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;font-size:16px}html[dir=rtl] #polX{right:auto;left:1rem}
+.polLink{text-decoration:underline;cursor:pointer;font:inherit;color:inherit}
 .rv{opacity:0;transform:translateY(40px)}
 .nojs .rv{opacity:1;transform:none}
 
@@ -298,16 +306,19 @@ html[dir=rtl] #pvX{right:auto;left:1rem}
 </section>
 
 <footer>
-  <div class="row"><span data-t="f_tag"></span><a class="ul" style="position:relative" href="https://www.instagram.com/orvak.ceramics/" target="_blank" rel="noopener">Instagram ↗</a><span>© 2026 ORVAK</span></div>
+  <div class="row"><span data-t="f_tag"></span><a class="ul" style="position:relative" href="https://www.instagram.com/orvak.ceramics/" target="_blank" rel="noopener">Instagram ↗</a><button class="polLink" data-pol data-t="pol_h"></button><span>© 2026 ORVAK</span></div>
   <div class="huge" id="huge">ORVAK</div>
 </footer>
 
 <div id="pv"><div class="box"><button id="pvX" aria-label="Close">✕</button><div class="im" id="pvIm"></div><div class="info"><span class="num" id="pvNum"></span><h3 id="pvName"></h3><div class="pr" id="pvPr"></div><p class="ds" id="pvDs"></p><p class="hand" data-t="pv_hand"></p><div class="qty"><button id="pvM">−</button><span id="pvQ">1</span><button id="pvP">+</button></div><button class="btn" id="pvAdd"><span data-t="add"></span></button></div></div></div>
+<div id="pol"><div class="box"><button id="polX" aria-label="Close">✕</button><h3 data-t="pol_h"></h3>
+<h4 data-t="pol_d_h"></h4><p data-t="pol_d"></p><h4 data-t="pol_p_h"></h4><p data-t="pol_p"></p>
+<h4 data-t="pol_b_h"></h4><p data-t="pol_b"></p><h4 data-t="pol_r_h"></h4><p data-t="pol_r"></p></div></div>
 <div id="shade"></div>
 <aside id="drawer"><div class="top"><span data-t="cart"></span><button id="cartX">✕</button></div>
 <div class="empty"><h4 data-t="cart_h"></h4><p data-t="cart_p"></p><a class="btn" href="#wait" id="cartGo"><span data-t="cta"></span></a></div>
 <div class="list" id="clist"></div>
-<div class="sum" id="csum"><div class="tot"><span data-t="c_total"></span><b id="ctot"></b></div><div class="note" data-t="c_ship"></div><button class="btn" id="cNext"><span data-t="c_next"></span></button></div>
+<div class="sum" id="csum"><div class="tot"><span data-t="c_total"></span><b id="ctot"></b></div><div class="note"><span data-t="c_ship"></span> <button class="polLink" data-pol data-t="pol_h"></button></div><button class="btn" id="cNext"><span data-t="c_next"></span></button></div>
 <form id="co"><button type="button" class="back" id="coBack" data-t="c_back"></button>
 <input name="n" required data-ph="c_name" autocomplete="name"><input name="ph" required type="tel" data-ph="c_phone" autocomplete="tel">
 <input name="city" required data-ph="c_city"><textarea name="addr" required data-ph="c_addr"></textarea>
@@ -333,8 +344,11 @@ st_p2:"Every piece is shaped by hand, and no two are alike. You'll see small dif
 st_p3:"Our mark is the trace a thumb leaves in clay as it's shaped: the trace of the hand that made the piece.",
 st_p4:"We work in small editions, one after another, and every piece has a name and a number.",
 st_sig:"Orvak. Handmade ceramics, designed through an interior designer's eye.",
-f_tag:"Handmade ceramics, one of a kind.",cart:"CART",cart_h:"Your cart is empty.",cart_p:"Edition 01 opens soon.",add:"Add to cart",view:"View piece",pv_hand:"Made by hand: your piece may differ slightly from the photo. That's what makes it one of a kind.",cur:"EGP",c_total:"Total",c_ship:"Delivery cost is confirmed on WhatsApp.",c_next:"Continue to order",c_back:"← Back to cart",
-c_name:"Full name",c_phone:"Mobile number",c_city:"Governorate and area",c_addr:"Full address (street, building, floor)",c_pay:"Payment",p0:"Cash on delivery",p1:"InstaPay",p2:"Vodafone Cash or other wallet",c_note:"Notes (optional)",c_send:"Send order on WhatsApp",
+f_tag:"Handmade ceramics, one of a kind.",cart:"CART",cart_h:"Your cart is empty.",cart_p:"Edition 01 opens soon.",add:"Add to cart",pol_h:"Shipping & returns",pol_d_h:"DELIVERY",pol_d:"Delivery is included in the price. We currently deliver to Cairo and Giza only, with more governorates soon. After you order, we'll message you on WhatsApp to confirm your order and the delivery time.",
+pol_p_h:"PAYMENT",pol_p:"Cash on delivery, InstaPay, or Vodafone Cash or any mobile wallet.",
+pol_b_h:"IF A PIECE ARRIVES BROKEN",pol_b:"Film a video while you open the parcel and send it to us on WhatsApp within 48 hours of delivery. You choose: a replacement piece at no cost, or your money back.",
+pol_r_h:"IF YOU CHANGE YOUR MIND",pol_r:"You can return a piece within 14 days of delivery, unused and in its box. Return shipping is on you. We refund you as soon as the piece reaches us and we've checked it.",view:"View piece",pv_hand:"Made by hand: your piece may differ slightly from the photo. That's what makes it one of a kind.",cur:"EGP",c_total:"Total",c_ship:"Delivery is included in the price. We currently deliver to Cairo and Giza.",c_next:"Continue to order",c_back:"← Back to cart",
+c_name:"Full name",c_phone:"Mobile number",c_city:"Area (Cairo or Giza)",c_addr:"Full address (street, building, floor)",c_pay:"Payment",p0:"Cash on delivery",p1:"InstaPay",p2:"Vodafone Cash or other wallet",c_note:"Notes (optional)",c_send:"Send order on WhatsApp",
 c_done:"Thank you.",c_done_p:"Your order opened in WhatsApp. Press send there, and we'll reply to confirm.",
 m_hi:"Hello Orvak, I'd like to order:",m_tot:"Total",m_name:"Name",m_phone:"Mobile",m_city:"Area",m_addr:"Address",m_pay:"Payment",m_note:"Notes",langBtn:"ع"},
 ar:{nav_shop:"المتجر",nav_story:"حكايتنا",m_shop:"المتجر",m_ed:"الإصدار الأول",m_story:"حكايتنا",m_wait:"قايمة الانتظار",kick:"فخار مصنوع باليد · الإصدار الأول",
@@ -349,8 +363,11 @@ st_p2:"كل قطعة بتتشكل باليد، ومفيش قطعتين زي بع
 st_p3:"العلامة بتاعتنا هي الأثر اللي بيسيبه الصباع في الطين وهو بيتشكل. أثر الإيد اللي عملت القطعة.",
 st_p4:"بنشتغل بكميات صغيرة، إصدار ورا إصدار، وكل قطعة ليها اسم ورقم.",
 st_sig:"أورفاك. فخار مصنوع باليد، ومتصمم بعين مصمم ديكور.",
-f_tag:"فخار مصنوع باليد، قطعة واحدة بس.",cart:"السلة",cart_h:"السلة فاضية.",cart_p:"الإصدار الأول قريب.",add:"ضيف للسلة",view:"شوف القطعة",pv_hand:"مصنوعة باليد: قطعتك ممكن تختلف شوية عن الصورة، وده اللي بيخليها مفيش زيها.",cur:"ج.م",c_total:"الإجمالي",c_ship:"مصاريف الشحن بنأكدها معاك على واتساب.",c_next:"كمّل الطلب",c_back:"→ ارجع للسلة",
-c_name:"الاسم بالكامل",c_phone:"رقم الموبايل",c_city:"المحافظة والمنطقة",c_addr:"العنوان بالتفصيل (الشارع، العمارة، الدور)",c_pay:"طريقة الدفع",p0:"كاش عند الاستلام",p1:"إنستاباي",p2:"فودافون كاش أو أي محفظة",c_note:"ملاحظات (اختياري)",c_send:"ابعت الطلب على واتساب",
+f_tag:"فخار مصنوع باليد، قطعة واحدة بس.",cart:"السلة",cart_h:"السلة فاضية.",cart_p:"الإصدار الأول قريب.",add:"ضيف للسلة",pol_h:"الشحن والمرتجع",pol_d_h:"التوصيل",pol_d:"التوصيل محسوب في السعر. بنوصّل دلوقتي للقاهرة والجيزة بس، وقريب باقي المحافظات. بعد ما تطلب، هنكلمك على واتساب نأكد الطلب وميعاد التوصيل.",
+pol_p_h:"الدفع",pol_p:"كاش عند الاستلام، أو إنستاباي، أو فودافون كاش أو أي محفظة.",
+pol_b_h:"لو القطعة وصلت مكسورة",pol_b:"صوّر فيديو وانت بتفتح الطرد، وابعتهولنا على واتساب خلال 48 ساعة من الاستلام. وانت تختار: قطعة بدالها من غير أي تكلفة، أو فلوسك ترجعلك.",
+pol_r_h:"لو غيّرت رأيك",pol_r:"تقدر ترجّع القطعة خلال 14 يوم من الاستلام، بشرط تكون مش مستخدمة وفي علبتها. شحن الرجوع عليك، وفلوسك بترجعلك أول ما القطعة توصلنا ونتأكد إنها سليمة.",view:"شوف القطعة",pv_hand:"مصنوعة باليد: قطعتك ممكن تختلف شوية عن الصورة، وده اللي بيخليها مفيش زيها.",cur:"ج.م",c_total:"الإجمالي",c_ship:"التوصيل محسوب في السعر. بنوصّل دلوقتي للقاهرة والجيزة بس.",c_next:"كمّل الطلب",c_back:"→ ارجع للسلة",
+c_name:"الاسم بالكامل",c_phone:"رقم الموبايل",c_city:"المنطقة (القاهرة أو الجيزة)",c_addr:"العنوان بالتفصيل (الشارع، العمارة، الدور)",c_pay:"طريقة الدفع",p0:"كاش عند الاستلام",p1:"إنستاباي",p2:"فودافون كاش أو أي محفظة",c_note:"ملاحظات (اختياري)",c_send:"ابعت الطلب على واتساب",
 c_done:"شكرًا ليك.",c_done_p:"الطلب اتفتح في واتساب. دوس إرسال هناك، وهنرد عليك نأكد الطلب.",
 m_hi:"أهلًا أورفاك، عايز أطلب:",m_tot:"الإجمالي",m_name:"الاسم",m_phone:"الموبايل",m_city:"المنطقة",m_addr:"العنوان",m_pay:"الدفع",m_note:"ملاحظات",langBtn:"EN"}};
 const ART=[
@@ -396,7 +413,8 @@ let PVI=0,PVQ=1;
 function openPV(i){const t=T[L];PVI=i;PVQ=1;$('#pvQ').textContent=1;$('#pvIm').innerHTML=IMG[i]?`<img src="${IMG[i]}" alt="${t.items[i]}">`:ART[i];
  $('#pvNum').textContent='N° 0'+(i+1);$('#pvName').textContent=t.items[i];$('#pvPr').textContent=PRICE[i].toLocaleString()+' '+t.cur;$('#pvDs').textContent=DESC[L][i]||'';$('#pvDs').style.display=DESC[L][i]?'':'none';body.classList.add('pv-open')}
 const closePV=()=>body.classList.remove('pv-open');
-$('#pvX').onclick=closePV;$('#pv').onclick=e=>{if(e.target.id==='pv')closePV()};addEventListener('keydown',e=>{if(e.key==='Escape')closePV()});
+$('#pvX').onclick=closePV;
+const polT=v=>body.classList.toggle('pol-open',v);$$('[data-pol]').forEach(b=>b.onclick=()=>polT(true));$('#polX').onclick=()=>polT(false);$('#pol').onclick=e=>{if(e.target.id==='pol')polT(false)};addEventListener('keydown',e=>{if(e.key==='Escape')polT(false)});$('#pv').onclick=e=>{if(e.target.id==='pv')closePV()};addEventListener('keydown',e=>{if(e.key==='Escape')closePV()});
 $('#pvM').onclick=()=>{PVQ=Math.max(1,PVQ-1);$('#pvQ').textContent=PVQ};$('#pvP').onclick=()=>{PVQ++;$('#pvQ').textContent=PVQ};
 $('#pvAdd').onclick=()=>{CART[PVI]=(CART[PVI]||0)+PVQ;saveCart();closePV();setTimeout(()=>cartT(true),250)};
 $('#cNext').onclick=()=>$('#drawer').classList.add('checkout');$('#coBack').onclick=()=>$('#drawer').classList.remove('checkout');
