@@ -163,7 +163,7 @@ footer .huge span{display:inline-block}
 /* cart drawer */
 #drawer{position:fixed;top:0;bottom:0;right:0;width:min(420px,92vw);background:var(--cream);z-index:60;transform:translateX(100%);transition:transform .7s cubic-bezier(.77,0,.18,1);padding:2rem;display:flex;flex-direction:column}
 html[dir=rtl] #drawer{right:auto;left:0;transform:translateX(-100%)}
-.cart-open #drawer{transform:none}
+.cart-open #drawer,html[dir=rtl] .cart-open #drawer{transform:none}
 #shade{position:fixed;inset:0;background:rgba(42,33,28,.35);z-index:55;opacity:0;pointer-events:none;transition:opacity .5s}
 .cart-open #shade{opacity:1;pointer-events:auto}
 #drawer .top{display:flex;justify-content:space-between;font-size:14px;letter-spacing:.15em}
@@ -171,6 +171,24 @@ html[dir=rtl] #drawer{right:auto;left:0;transform:translateX(-100%)}
 #drawer .empty h4{font-family:var(--disp);font-weight:400;font-size:34px}
 #drawer .empty p{opacity:.65;margin-top:.6rem}
 
+.p .im img{width:100%;height:100%;object-fit:cover}
+.p .price{font-size:14px;margin-top:.2rem}
+#drawer .list{flex:1;overflow:auto;margin:1.6rem 0 1rem}
+#drawer .it{display:flex;gap:.9rem;align-items:center;padding:.9rem 0;border-bottom:1px solid rgba(42,33,28,.12)}
+#drawer .it .nm{flex:1;font-family:var(--disp);font-size:22px}
+#drawer .it .q{display:flex;gap:.6rem;align-items:center;font-size:15px}
+#drawer .it .q button,#drawer .rm{width:26px;height:26px;border-radius:50%;border:1px solid rgba(42,33,28,.3);display:grid;place-items:center;font-size:14px}
+#drawer .tot{display:flex;justify-content:space-between;font-size:16px;padding:.6rem 0}
+#drawer .note{font-size:13px;opacity:.6;margin-bottom:1rem}
+#drawer .btn{margin-top:.6rem;justify-content:center;width:100%;border:0;cursor:pointer}
+#co{display:none;flex-direction:column;gap:.7rem;overflow:auto;flex:1;margin-top:1.4rem}
+#co input,#co textarea,#co select{font:inherit;font-size:15px;background:transparent;border:0;border-bottom:1px solid rgba(42,33,28,.35);padding:.7rem .1rem;outline:none;color:var(--ink)}
+#co textarea{resize:none;height:64px}
+#co .pay{display:flex;flex-direction:column;gap:.45rem;font-size:15px;margin:.4rem 0}
+#co .pay label{display:flex;gap:.6rem;align-items:center;cursor:pointer}
+#co .back{font-size:13px;opacity:.6;text-decoration:underline;align-self:flex-start}
+#drawer.checkout .list,#drawer.checkout .sum{display:none}#drawer.checkout #co{display:flex}
+#drawer .done{margin:auto 0;text-align:center;display:none}#drawer.sent>*:not(.top):not(.done){display:none!important}#drawer.sent .done{display:block}
 .rv{opacity:0;transform:translateY(40px)}
 .nojs .rv{opacity:1;transform:none}
 
@@ -269,7 +287,17 @@ html[dir=rtl] #drawer{right:auto;left:0;transform:translateX(-100%)}
 </footer>
 
 <div id="shade"></div>
-<aside id="drawer"><div class="top"><span data-t="cart"></span><button id="cartX">✕</button></div><div class="empty"><h4 data-t="cart_h"></h4><p data-t="cart_p"></p><a class="btn" href="#wait" id="cartGo"><span data-t="cta"></span></a></div></aside>
+<aside id="drawer"><div class="top"><span data-t="cart"></span><button id="cartX">✕</button></div>
+<div class="empty"><h4 data-t="cart_h"></h4><p data-t="cart_p"></p><a class="btn" href="#wait" id="cartGo"><span data-t="cta"></span></a></div>
+<div class="list" id="clist"></div>
+<div class="sum" id="csum"><div class="tot"><span data-t="c_total"></span><b id="ctot"></b></div><div class="note" data-t="c_ship"></div><button class="btn" id="cNext"><span data-t="c_next"></span></button></div>
+<form id="co"><button type="button" class="back" id="coBack" data-t="c_back"></button>
+<input name="n" required data-ph="c_name" autocomplete="name"><input name="ph" required type="tel" data-ph="c_phone" autocomplete="tel">
+<input name="city" required data-ph="c_city"><textarea name="addr" required data-ph="c_addr"></textarea>
+<div class="pay"><b data-t="c_pay"></b><label><input type="radio" name="pay" value="0" required><span data-t="p0"></span></label><label><input type="radio" name="pay" value="1"><span data-t="p1"></span></label><label><input type="radio" name="pay" value="2"><span data-t="p2"></span></label></div>
+<textarea name="note" data-ph="c_note"></textarea>
+<button class="btn" type="submit"><span data-t="c_send"></span></button></form>
+<div class="done"><h4 style="font-family:var(--disp);font-weight:400;font-size:34px" data-t="c_done"></h4><p style="opacity:.65;margin-top:.6rem" data-t="c_done_p"></p></div></aside>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
@@ -288,7 +316,10 @@ st_p2:"Every piece is shaped by hand, and no two are alike. You'll see small dif
 st_p3:"Our mark is the trace a thumb leaves in clay as it's shaped: the trace of the hand that made the piece.",
 st_p4:"We work in small editions, one after another, and every piece has a name and a number.",
 st_sig:"Orvak. Handmade ceramics, designed through an interior designer's eye.",
-f_tag:"Handmade ceramics, one of a kind.",cart:"CART",cart_h:"Your cart is empty.",cart_p:"Edition 01 opens soon.",langBtn:"ع"},
+f_tag:"Handmade ceramics, one of a kind.",cart:"CART",cart_h:"Your cart is empty.",cart_p:"Edition 01 opens soon.",add:"Add to cart",cur:"EGP",c_total:"Total",c_ship:"Delivery cost is confirmed on WhatsApp.",c_next:"Continue to order",c_back:"← Back to cart",
+c_name:"Full name",c_phone:"Mobile number",c_city:"Governorate and area",c_addr:"Full address (street, building, floor)",c_pay:"Payment",p0:"Cash on delivery",p1:"InstaPay",p2:"Vodafone Cash or other wallet",c_note:"Notes (optional)",c_send:"Send order on WhatsApp",
+c_done:"Thank you.",c_done_p:"Your order opened in WhatsApp. Press send there, and we'll reply to confirm.",
+m_hi:"Hello Orvak, I'd like to order:",m_tot:"Total",m_name:"Name",m_phone:"Mobile",m_city:"Area",m_addr:"Address",m_pay:"Payment",m_note:"Notes",langBtn:"ع"},
 ar:{nav_shop:"المتجر",nav_story:"حكايتنا",m_shop:"المتجر",m_ed:"الإصدار الأول",m_story:"حكايتنا",m_wait:"قايمة الانتظار",kick:"فخار مصنوع باليد · الإصدار الأول",
 h1:["مفيش قطعتين","<em>زي بعض.</em>"],hero_p:"فخار مصنوع باليد، ومتصمم بعين مصمم ديكور.",cta:"انضم لقايمة الانتظار",
 shop_p:"للسفرة، وللعزومة، وللهدية.",cats:["الكل","أطباق","بولات","مجات"],soon:"قريباً",notify:"عرّفني أول ما ينزل",name_soon:"اسمه هيتعلن قريب",
@@ -301,12 +332,18 @@ st_p2:"كل قطعة بتتشكل باليد، ومفيش قطعتين زي بع
 st_p3:"العلامة بتاعتنا هي الأثر اللي بيسيبه الصباع في الطين وهو بيتشكل. أثر الإيد اللي عملت القطعة.",
 st_p4:"بنشتغل بكميات صغيرة، إصدار ورا إصدار، وكل قطعة ليها اسم ورقم.",
 st_sig:"أورفاك. فخار مصنوع باليد، ومتصمم بعين مصمم ديكور.",
-f_tag:"فخار مصنوع باليد، قطعة واحدة بس.",cart:"السلة",cart_h:"السلة فاضية.",cart_p:"الإصدار الأول قريب.",langBtn:"EN"}};
+f_tag:"فخار مصنوع باليد، قطعة واحدة بس.",cart:"السلة",cart_h:"السلة فاضية.",cart_p:"الإصدار الأول قريب.",add:"ضيف للسلة",cur:"ج.م",c_total:"الإجمالي",c_ship:"مصاريف الشحن بنأكدها معاك على واتساب.",c_next:"كمّل الطلب",c_back:"→ ارجع للسلة",
+c_name:"الاسم بالكامل",c_phone:"رقم الموبايل",c_city:"المحافظة والمنطقة",c_addr:"العنوان بالتفصيل (الشارع، العمارة، الدور)",c_pay:"طريقة الدفع",p0:"كاش عند الاستلام",p1:"إنستاباي",p2:"فودافون كاش أو أي محفظة",c_note:"ملاحظات (اختياري)",c_send:"ابعت الطلب على واتساب",
+c_done:"شكرًا ليك.",c_done_p:"الطلب اتفتح في واتساب. دوس إرسال هناك، وهنرد عليك نأكد الطلب.",
+m_hi:"أهلًا أورفاك، عايز أطلب:",m_tot:"الإجمالي",m_name:"الاسم",m_phone:"الموبايل",m_city:"المنطقة",m_addr:"العنوان",m_pay:"الدفع",m_note:"ملاحظات",langBtn:"EN"}};
 const ART=[
  '<svg viewBox="0 0 200 200"><ellipse class="dr" cx="100" cy="104" rx="86" ry="34"/><ellipse class="dr" cx="100" cy="99" rx="54" ry="19"/><path class="dr" d="M24 112c18 14 48 22 76 22s58-8 76-22"/></svg>',
  '<svg viewBox="0 0 200 200"><ellipse class="dr" cx="100" cy="78" rx="74" ry="18"/><path class="dr" d="M26 78c4 56 34 82 74 82s70-26 74-82"/><path class="dr" d="M78 160c0 8 10 12 22 12s22-4 22-12"/></svg>',
  '<svg viewBox="0 0 200 200"><ellipse class="dr" cx="92" cy="50" rx="44" ry="10"/><path class="dr" d="M48 50l5 100c12 10 66 10 78 0l5-100"/><path class="dr" d="M135 76c26 0 32 14 30 30-3 18-18 26-34 24"/></svg>'];
 const CAT=[1,2,3];
+/* shop: set a price (EGP) to open a piece for ordering; 0 = coming soon. IMG = photo file, '' = line drawing */
+const PRICE=[0,0,0],IMG=['','',''];
+const WA='';/* WhatsApp number for orders, international format without + e.g. 2010xxxxxxxx */
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSd__GC4pW5sECyb_TghhNLITy3qzJ0-zvfbpvzvvKkv1pjT7A/formResponse';
 let L=localStorage.getItem('orvak_lang')||((navigator.languages||[navigator.language||'en'])[0].toLowerCase().startsWith('ar')?'ar':'en');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -319,15 +356,31 @@ function render(){
  const m=t.mq.map(x=>`<span>${x}</span><span>·</span>`).join('');$('#mq1').innerHTML=m+m+m+m;
  const b=t.big.map((x,i)=>`<span class="${i?'':'o'}">${x}</span><span>—</span>`).join('');$('#mq2').innerHTML=b+b+b;
  $('#cats').innerHTML=t.cats.map((c,i)=>`<button class="${i?'':'on'}" data-c="${i}">${c}</button>`).join('');
- $('#grid').innerHTML=t.items.map((n,i)=>`<a class="p" href="#wait" data-c="${CAT[i]}"><div class="im"><span class="tag">${t.soon}</span>${ART[i]}<span class="ov">${t.notify}</span></div><div class="meta"><h3>${n}</h3><span class="num">0${i+1}</span></div><div class="soon">${t.name_soon}</div></a>`).join('');
+ $('#grid').innerHTML=t.items.map((n,i)=>{const on=PRICE[i]>0&&WA;return `<a class="p" href="${on?'#':'#wait'}" data-c="${CAT[i]}" data-i="${i}"><div class="im">${on?'':`<span class="tag">${t.soon}</span>`}${IMG[i]?`<img src="${IMG[i]}" alt="${n}">`:ART[i]}<span class="ov">${on?t.add:t.notify}</span></div><div class="meta"><h3>${n}</h3><span class="num">0${i+1}</span></div><div class="${on?'price':'soon'}">${on?PRICE[i].toLocaleString()+' '+t.cur:t.name_soon}</div></a>`}).join('');
+ $$('.p').forEach(p=>{const i=+p.dataset.i;if(PRICE[i]>0&&WA)p.onclick=e=>{e.preventDefault();CART[i]=(CART[i]||0)+1;saveCart();cartT(true)}});
  $$('#cats button').forEach(bt=>bt.onclick=()=>{$$('#cats button').forEach(x=>x.classList.toggle('on',x===bt));const c=+bt.dataset.c;$$('.p').forEach(p=>{const show=!c||+p.dataset.c===c;if(window.gsap){gsap.to(p,{autoAlpha:show?1:.18,scale:show?1:.97,duration:.5})}else p.style.opacity=show?1:.18})});
 }
+let CART={};try{CART=JSON.parse(localStorage.getItem('orvak_cart'))||{}}catch(e){}
+for(const k in CART)if(!(PRICE[k]>0))delete CART[k];
+function saveCart(){localStorage.setItem('orvak_cart',JSON.stringify(CART));drawCart()}
+function drawCart(){const t=T[L],ks=Object.keys(CART).filter(k=>CART[k]>0),n=ks.reduce((s,k)=>s+CART[k],0),tot=ks.reduce((s,k)=>s+CART[k]*PRICE[k],0);
+ $('#cartBtn b').textContent=n;const d=$('#drawer');d.querySelector('.empty').style.display=n?'none':'';$('#clist').style.display=$('#csum').style.display=n?'':'none';if(!n)d.classList.remove('checkout');
+ $('#clist').innerHTML=ks.map(k=>`<div class="it"><span class="nm">${t.items[k]}</span><span class="q"><button data-k="${k}" data-d="-1">−</button>${CART[k]}<button data-k="${k}" data-d="1">+</button></span><span>${(CART[k]*PRICE[k]).toLocaleString()} ${t.cur}</span></div>`).join('');
+ $('#ctot').textContent=tot.toLocaleString()+' '+t.cur;
+ $$('#clist button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;CART[k]=Math.max(0,CART[k]+ +b.dataset.d);if(!CART[k])delete CART[k];saveCart()})}
 render();
 $('#lang').onclick=()=>{L=L==='ar'?'en':'ar';localStorage.setItem('orvak_lang',L);location.reload()};
 const body=document.body;
 $('#burger').onclick=()=>body.classList.toggle('menu-open');
 $$('#menu a').forEach(a=>a.addEventListener('click',()=>body.classList.remove('menu-open')));
-const cartT=v=>body.classList.toggle('cart-open',v);$('#cartBtn').onclick=()=>cartT(true);$('#cartX').onclick=$('#shade').onclick=$('#cartGo').onclick=()=>cartT(false);
+function cartT(v){body.classList.toggle('cart-open',v);if(!v)$('#drawer').classList.remove('sent')}
+drawCart();
+$('#cNext').onclick=()=>$('#drawer').classList.add('checkout');$('#coBack').onclick=()=>$('#drawer').classList.remove('checkout');
+$('#co').addEventListener('submit',e=>{e.preventDefault();const t=T[L],f=e.target.elements,ks=Object.keys(CART);
+ const tot=ks.reduce((s,k)=>s+CART[k]*PRICE[k],0),pay=t['p'+f.pay.value];
+ const msg=[t.m_hi,...ks.map(k=>`• ${t.items[k]} ×${CART[k]} = ${(CART[k]*PRICE[k]).toLocaleString()} ${t.cur}`),`${t.m_tot}: ${tot.toLocaleString()} ${t.cur}`,'',`${t.m_name}: ${f.n.value.trim()}`,`${t.m_phone}: ${f.ph.value.trim()}`,`${t.m_city}: ${f.city.value.trim()}`,`${t.m_addr}: ${f.addr.value.trim()}`,`${t.m_pay}: ${pay}`,f.note.value.trim()?`${t.m_note}: ${f.note.value.trim()}`:''].filter((x,i,a)=>x!==''||a[i+1]).join('\n');
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+ CART={};saveCart();e.target.reset();const d=$('#drawer');d.classList.remove('checkout');d.classList.add('sent')});$('#cartBtn').onclick=()=>cartT(true);$('#cartX').onclick=$('#shade').onclick=$('#cartGo').onclick=()=>cartT(false);
 $('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new URLSearchParams();
  d.append('entry.1075824678',f.elements.name.value.trim());d.append('entry.891136209',f.elements.phone.value.trim());
  fetch(FORM,{method:'POST',mode:'no-cors',body:d}).finally(()=>{f.style.display='none';$('#thx').style.display='block';if(window.gsap)gsap.from('#thx',{y:30,autoAlpha:0,duration:1,ease:'expo.out'})})});
