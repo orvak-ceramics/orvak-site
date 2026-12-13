@@ -189,6 +189,22 @@ html[dir=rtl] #drawer{right:auto;left:0;transform:translateX(-100%)}
 #co .back{font-size:13px;opacity:.6;text-decoration:underline;align-self:flex-start}
 #drawer.checkout .list,#drawer.checkout .sum{display:none}#drawer.checkout #co{display:flex}
 #drawer .done{margin:auto 0;text-align:center;display:none}#drawer.sent>*:not(.top):not(.done){display:none!important}#drawer.sent .done{display:block}
+#pv{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(42,33,28,.45);opacity:0;pointer-events:none;transition:opacity .45s}
+.pv-open #pv{opacity:1;pointer-events:auto}
+#pv .box{background:var(--cream);width:min(920px,92vw);max-height:90vh;overflow:auto;border-radius:6px;display:grid;grid-template-columns:1.1fr 1fr;position:relative;transform:translateY(30px);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pv-open #pv .box{transform:none}
+#pv .im{background:var(--sand);aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
+#pv .im img{width:100%;height:100%;object-fit:cover}#pv .im svg{width:70%}#pv .im svg *{fill:none;stroke:var(--clay);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#pv .info{padding:3rem 2.4rem;display:flex;flex-direction:column;gap:.9rem;justify-content:center}
+#pv h3{font-family:var(--disp);font-weight:400;font-size:clamp(34px,3.4vw,48px);line-height:1.05}
+#pv .num{font-family:"Cormorant Garamond",serif;font-size:14px;opacity:.5;letter-spacing:.2em;font-variant-numeric:lining-nums}
+#pv .pr{font-size:20px}#pv .ds{opacity:.8;line-height:1.75}#pv .hand{font-size:14px;opacity:.6;line-height:1.7}
+#pv .qty{display:flex;gap:1rem;align-items:center;font-size:17px;margin-top:.4rem}
+#pv .qty button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(42,33,28,.3);font-size:16px}
+#pv .btn{margin-top:.6rem;justify-content:center;border:0;cursor:pointer}
+#pvX{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;background:var(--cream);font-size:16px;z-index:2}
+html[dir=rtl] #pvX{right:auto;left:1rem}
+@media(max-width:760px){#pv .box{grid-template-columns:1fr}#pv .im{aspect-ratio:auto;height:38vh}#pv .info{padding:1.8rem 1.5rem 2rem}}
 .rv{opacity:0;transform:translateY(40px)}
 .nojs .rv{opacity:1;transform:none}
 
@@ -286,6 +302,7 @@ html[dir=rtl] #drawer{right:auto;left:0;transform:translateX(-100%)}
   <div class="huge" id="huge">ORVAK</div>
 </footer>
 
+<div id="pv"><div class="box"><button id="pvX" aria-label="Close">✕</button><div class="im" id="pvIm"></div><div class="info"><span class="num" id="pvNum"></span><h3 id="pvName"></h3><div class="pr" id="pvPr"></div><p class="ds" id="pvDs"></p><p class="hand" data-t="pv_hand"></p><div class="qty"><button id="pvM">−</button><span id="pvQ">1</span><button id="pvP">+</button></div><button class="btn" id="pvAdd"><span data-t="add"></span></button></div></div></div>
 <div id="shade"></div>
 <aside id="drawer"><div class="top"><span data-t="cart"></span><button id="cartX">✕</button></div>
 <div class="empty"><h4 data-t="cart_h"></h4><p data-t="cart_p"></p><a class="btn" href="#wait" id="cartGo"><span data-t="cta"></span></a></div>
@@ -316,7 +333,7 @@ st_p2:"Every piece is shaped by hand, and no two are alike. You'll see small dif
 st_p3:"Our mark is the trace a thumb leaves in clay as it's shaped: the trace of the hand that made the piece.",
 st_p4:"We work in small editions, one after another, and every piece has a name and a number.",
 st_sig:"Orvak. Handmade ceramics, designed through an interior designer's eye.",
-f_tag:"Handmade ceramics, one of a kind.",cart:"CART",cart_h:"Your cart is empty.",cart_p:"Edition 01 opens soon.",add:"Add to cart",cur:"EGP",c_total:"Total",c_ship:"Delivery cost is confirmed on WhatsApp.",c_next:"Continue to order",c_back:"← Back to cart",
+f_tag:"Handmade ceramics, one of a kind.",cart:"CART",cart_h:"Your cart is empty.",cart_p:"Edition 01 opens soon.",add:"Add to cart",view:"View piece",pv_hand:"Made by hand: your piece may differ slightly from the photo. That's what makes it one of a kind.",cur:"EGP",c_total:"Total",c_ship:"Delivery cost is confirmed on WhatsApp.",c_next:"Continue to order",c_back:"← Back to cart",
 c_name:"Full name",c_phone:"Mobile number",c_city:"Governorate and area",c_addr:"Full address (street, building, floor)",c_pay:"Payment",p0:"Cash on delivery",p1:"InstaPay",p2:"Vodafone Cash or other wallet",c_note:"Notes (optional)",c_send:"Send order on WhatsApp",
 c_done:"Thank you.",c_done_p:"Your order opened in WhatsApp. Press send there, and we'll reply to confirm.",
 m_hi:"Hello Orvak, I'd like to order:",m_tot:"Total",m_name:"Name",m_phone:"Mobile",m_city:"Area",m_addr:"Address",m_pay:"Payment",m_note:"Notes",langBtn:"ع"},
@@ -332,7 +349,7 @@ st_p2:"كل قطعة بتتشكل باليد، ومفيش قطعتين زي بع
 st_p3:"العلامة بتاعتنا هي الأثر اللي بيسيبه الصباع في الطين وهو بيتشكل. أثر الإيد اللي عملت القطعة.",
 st_p4:"بنشتغل بكميات صغيرة، إصدار ورا إصدار، وكل قطعة ليها اسم ورقم.",
 st_sig:"أورفاك. فخار مصنوع باليد، ومتصمم بعين مصمم ديكور.",
-f_tag:"فخار مصنوع باليد، قطعة واحدة بس.",cart:"السلة",cart_h:"السلة فاضية.",cart_p:"الإصدار الأول قريب.",add:"ضيف للسلة",cur:"ج.م",c_total:"الإجمالي",c_ship:"مصاريف الشحن بنأكدها معاك على واتساب.",c_next:"كمّل الطلب",c_back:"→ ارجع للسلة",
+f_tag:"فخار مصنوع باليد، قطعة واحدة بس.",cart:"السلة",cart_h:"السلة فاضية.",cart_p:"الإصدار الأول قريب.",add:"ضيف للسلة",view:"شوف القطعة",pv_hand:"مصنوعة باليد: قطعتك ممكن تختلف شوية عن الصورة، وده اللي بيخليها مفيش زيها.",cur:"ج.م",c_total:"الإجمالي",c_ship:"مصاريف الشحن بنأكدها معاك على واتساب.",c_next:"كمّل الطلب",c_back:"→ ارجع للسلة",
 c_name:"الاسم بالكامل",c_phone:"رقم الموبايل",c_city:"المحافظة والمنطقة",c_addr:"العنوان بالتفصيل (الشارع، العمارة، الدور)",c_pay:"طريقة الدفع",p0:"كاش عند الاستلام",p1:"إنستاباي",p2:"فودافون كاش أو أي محفظة",c_note:"ملاحظات (اختياري)",c_send:"ابعت الطلب على واتساب",
 c_done:"شكرًا ليك.",c_done_p:"الطلب اتفتح في واتساب. دوس إرسال هناك، وهنرد عليك نأكد الطلب.",
 m_hi:"أهلًا أورفاك، عايز أطلب:",m_tot:"الإجمالي",m_name:"الاسم",m_phone:"الموبايل",m_city:"المنطقة",m_addr:"العنوان",m_pay:"الدفع",m_note:"ملاحظات",langBtn:"EN"}};
@@ -342,7 +359,7 @@ const ART=[
  '<svg viewBox="0 0 200 200"><ellipse class="dr" cx="92" cy="50" rx="44" ry="10"/><path class="dr" d="M48 50l5 100c12 10 66 10 78 0l5-100"/><path class="dr" d="M135 76c26 0 32 14 30 30-3 18-18 26-34 24"/></svg>'];
 const CAT=[1,2,3];
 /* shop: set a price (EGP) to open a piece for ordering; 0 = coming soon. IMG = photo file, '' = line drawing */
-const PRICE=[0,0,0],IMG=['','',''];
+const PRICE=[0,0,0],IMG=['','',''],DESC={en:['','',''],ar:['','','']};
 const WA='';/* WhatsApp number for orders, international format without + e.g. 2010xxxxxxxx */
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSd__GC4pW5sECyb_TghhNLITy3qzJ0-zvfbpvzvvKkv1pjT7A/formResponse';
 let L=localStorage.getItem('orvak_lang')||((navigator.languages||[navigator.language||'en'])[0].toLowerCase().startsWith('ar')?'ar':'en');
@@ -356,8 +373,8 @@ function render(){
  const m=t.mq.map(x=>`<span>${x}</span><span>·</span>`).join('');$('#mq1').innerHTML=m+m+m+m;
  const b=t.big.map((x,i)=>`<span class="${i?'':'o'}">${x}</span><span>—</span>`).join('');$('#mq2').innerHTML=b+b+b;
  $('#cats').innerHTML=t.cats.map((c,i)=>`<button class="${i?'':'on'}" data-c="${i}">${c}</button>`).join('');
- $('#grid').innerHTML=t.items.map((n,i)=>{const on=PRICE[i]>0&&WA;return `<a class="p" href="${on?'#':'#wait'}" data-c="${CAT[i]}" data-i="${i}"><div class="im">${on?'':`<span class="tag">${t.soon}</span>`}${IMG[i]?`<img src="${IMG[i]}" alt="${n}">`:ART[i]}<span class="ov">${on?t.add:t.notify}</span></div><div class="meta"><h3>${n}</h3><span class="num">0${i+1}</span></div><div class="${on?'price':'soon'}">${on?PRICE[i].toLocaleString()+' '+t.cur:t.name_soon}</div></a>`}).join('');
- $$('.p').forEach(p=>{const i=+p.dataset.i;if(PRICE[i]>0&&WA)p.onclick=e=>{e.preventDefault();CART[i]=(CART[i]||0)+1;saveCart();cartT(true)}});
+ $('#grid').innerHTML=t.items.map((n,i)=>{const on=PRICE[i]>0&&WA;return `<a class="p" href="${on?'#':'#wait'}" data-c="${CAT[i]}" data-i="${i}"><div class="im">${on?'':`<span class="tag">${t.soon}</span>`}${IMG[i]?`<img src="${IMG[i]}" alt="${n}">`:ART[i]}<span class="ov">${on?t.view:t.notify}</span></div><div class="meta"><h3>${n}</h3><span class="num">0${i+1}</span></div><div class="${on?'price':'soon'}">${on?PRICE[i].toLocaleString()+' '+t.cur:t.name_soon}</div></a>`}).join('');
+ $$('.p').forEach(p=>{const i=+p.dataset.i;if(PRICE[i]>0&&WA)p.onclick=e=>{e.preventDefault();openPV(i)}});
  $$('#cats button').forEach(bt=>bt.onclick=()=>{$$('#cats button').forEach(x=>x.classList.toggle('on',x===bt));const c=+bt.dataset.c;$$('.p').forEach(p=>{const show=!c||+p.dataset.c===c;if(window.gsap){gsap.to(p,{autoAlpha:show?1:.18,scale:show?1:.97,duration:.5})}else p.style.opacity=show?1:.18})});
 }
 let CART={};try{CART=JSON.parse(localStorage.getItem('orvak_cart'))||{}}catch(e){}
@@ -375,6 +392,13 @@ $('#burger').onclick=()=>body.classList.toggle('menu-open');
 $$('#menu a').forEach(a=>a.addEventListener('click',()=>body.classList.remove('menu-open')));
 function cartT(v){body.classList.toggle('cart-open',v);if(!v)$('#drawer').classList.remove('sent')}
 drawCart();
+let PVI=0,PVQ=1;
+function openPV(i){const t=T[L];PVI=i;PVQ=1;$('#pvQ').textContent=1;$('#pvIm').innerHTML=IMG[i]?`<img src="${IMG[i]}" alt="${t.items[i]}">`:ART[i];
+ $('#pvNum').textContent='N° 0'+(i+1);$('#pvName').textContent=t.items[i];$('#pvPr').textContent=PRICE[i].toLocaleString()+' '+t.cur;$('#pvDs').textContent=DESC[L][i]||'';$('#pvDs').style.display=DESC[L][i]?'':'none';body.classList.add('pv-open')}
+const closePV=()=>body.classList.remove('pv-open');
+$('#pvX').onclick=closePV;$('#pv').onclick=e=>{if(e.target.id==='pv')closePV()};addEventListener('keydown',e=>{if(e.key==='Escape')closePV()});
+$('#pvM').onclick=()=>{PVQ=Math.max(1,PVQ-1);$('#pvQ').textContent=PVQ};$('#pvP').onclick=()=>{PVQ++;$('#pvQ').textContent=PVQ};
+$('#pvAdd').onclick=()=>{CART[PVI]=(CART[PVI]||0)+PVQ;saveCart();closePV();setTimeout(()=>cartT(true),250)};
 $('#cNext').onclick=()=>$('#drawer').classList.add('checkout');$('#coBack').onclick=()=>$('#drawer').classList.remove('checkout');
 $('#co').addEventListener('submit',e=>{e.preventDefault();const t=T[L],f=e.target.elements,ks=Object.keys(CART);
  const tot=ks.reduce((s,k)=>s+CART[k]*PRICE[k],0),pay=t['p'+f.pay.value];
