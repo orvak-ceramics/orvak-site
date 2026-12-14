@@ -96,6 +96,7 @@ html[dir=rtl] .btn svg{transform:scaleX(-1)}html[dir=rtl] .btn:hover svg{transfo
 .shead p{opacity:.65;font-size:16px;max-width:28ch}
 .cats{display:flex;gap:.6rem;margin-bottom:2.4rem;flex-wrap:wrap}
 .cats button{border:1px solid rgba(42,33,28,.25);border-radius:30px;padding:.45rem 1.1rem;font-size:13px;transition:.3s}
+.p .inc{font-size:13px;opacity:.65;margin:.2rem 0 0}
 .cats button.on,.cats button:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
 .p{cursor:pointer}
@@ -376,8 +377,8 @@ html[dir=rtl] #pvX{right:auto;left:1rem}
 const T={
 en:{nav_shop:"Shop",nav_story:"Our story",m_shop:"Shop",m_ed:"Edition 01",m_story:"Our story",m_wait:"Waitlist",kick:"HANDMADE CERAMICS · EDITION 01",
 h1:["One of","<em>a kind.</em>"],hero_p:"Handmade ceramics, designed with an interior designer's eye.",cta:"Join the waitlist",
-shop_p:"For the table, the gathering, and the gift.",cats:["All","Plates","Bowls","Mugs"],soon:"Coming soon",notify:"Notify me",name_soon:"Name revealed soon",
-items:["The Plate","The Bowl","The Mug"],mq:["HANDMADE","ONE OF A KIND","LIMITED EDITION","DESIGNED, NOT MASS-MADE"],big:["Handmade","<em>one of a kind</em>"],
+shop_p:"For the table, the gathering, and the gift.",cats:["All","Sets","Plates","Bowls","Mugs"],soon:"Coming soon",notify:"Notify me",name_soon:"Name revealed soon",
+items:["The Plate","The Bowl","The Mug","The Set"],set_inc:"Plate + Bowl + Mug",mq:["HANDMADE","ONE OF A KIND","LIMITED EDITION","DESIGNED, NOT MASS-MADE"],big:["Handmade","<em>one of a kind</em>"],
 proc_h:"From clay to your table.",s1:"Clay",s2:"Hands",s3:"Fire",s4:"Your table",
 w_h:"Edition 01 is coming.",w_p:"Leave your number and we'll tell you first.",ph_name:"Your name",ph_phone:"WhatsApp number",w_btn:"Notify me",w_thx:"You're on the list.",
 st_k:"OUR STORY",st_h:["Made to be","<em>lived with.</em>"],
@@ -395,8 +396,8 @@ c_done:"Thank you.",c_done_p:"Your order opened in WhatsApp. Press send there, a
 m_hi:"Hello Orvak, I'd like to order:",m_tot:"Total",m_name:"Name",m_phone:"Mobile",m_city:"Area",m_addr:"Address",m_pay:"Payment",m_note:"Notes",langBtn:"ع"},
 ar:{nav_shop:"المتجر",nav_story:"حكايتنا",m_shop:"المتجر",m_ed:"الإصدار الأول",m_story:"حكايتنا",m_wait:"قايمة الانتظار",kick:"فخار مصنوع باليد · الإصدار الأول",
 h1:["مفيش قطعتين","<em>زي بعض.</em>"],hero_p:"فخار مصنوع باليد، ومتصمم بعين مصمم ديكور.",cta:"انضم لقايمة الانتظار",
-shop_p:"للسفرة، وللعزومة، وللهدية.",cats:["الكل","أطباق","بولات","مجات"],soon:"قريباً",notify:"عرّفني أول ما ينزل",name_soon:"اسمه هيتعلن قريب",
-items:["الطبق","البولة","المج"],mq:["مصنوع باليد","مفيش قطعتين زي بعض","إصدار محدود","متصمم، مش مصنوع بالآلاف"],big:["مصنوع باليد","<em>قطعة واحدة بس</em>"],
+shop_p:"للسفرة، وللعزومة، وللهدية.",cats:["الكل","أطقم","أطباق","بولات","مجات"],soon:"قريباً",notify:"عرّفني أول ما ينزل",name_soon:"اسمه هيتعلن قريب",
+items:["الطبق","البولة","المج","الطقم"],set_inc:"طبق + بولة + مج",mq:["مصنوع باليد","مفيش قطعتين زي بعض","إصدار محدود","متصمم، مش مصنوع بالآلاف"],big:["مصنوع باليد","<em>قطعة واحدة بس</em>"],
 proc_h:"من الطين لسفرتك.",s1:"طين",s2:"إيد",s3:"نار",s4:"سفرتك",
 w_h:"الإصدار الأول قرب.",w_p:"سيب رقمك، وهنقولك قبل أي حد.",ph_name:"اسمك",ph_phone:"رقم الواتساب",w_btn:"عرّفني",w_thx:"اسمك في القايمة.",
 st_k:"حكايتنا",st_h:["اتعملت","<em>عشان تعيش معاك.</em>"],
@@ -415,10 +416,11 @@ m_hi:"أهلًا أورفاك، عايز أطلب:",m_tot:"الإجمالي",m_n
 const ART=[
  '<svg viewBox="0 0 200 200"><ellipse class="dr" cx="100" cy="104" rx="86" ry="34"/><ellipse class="dr" cx="100" cy="99" rx="54" ry="19"/><path class="dr" d="M24 112c18 14 48 22 76 22s58-8 76-22"/></svg>',
  '<svg viewBox="0 0 200 200"><ellipse class="dr" cx="100" cy="78" rx="74" ry="18"/><path class="dr" d="M26 78c4 56 34 82 74 82s70-26 74-82"/><path class="dr" d="M78 160c0 8 10 12 22 12s22-4 22-12"/></svg>',
- '<svg viewBox="0 0 200 200"><ellipse class="dr" cx="92" cy="50" rx="44" ry="10"/><path class="dr" d="M48 50l5 100c12 10 66 10 78 0l5-100"/><path class="dr" d="M135 76c26 0 32 14 30 30-3 18-18 26-34 24"/></svg>'];
-const CAT=[1,2,3];
+ '<svg viewBox="0 0 200 200"><ellipse class="dr" cx="92" cy="50" rx="44" ry="10"/><path class="dr" d="M48 50l5 100c12 10 66 10 78 0l5-100"/><path class="dr" d="M135 76c26 0 32 14 30 30-3 18-18 26-34 24"/></svg>',
+ '<svg viewBox="0 0 200 200"><ellipse class="dr" cx="92" cy="150" rx="78" ry="22"/><ellipse class="dr" cx="92" cy="146" rx="46" ry="12"/><ellipse class="dr" cx="70" cy="88" rx="38" ry="9"/><path class="dr" d="M32 88c2 30 18 44 38 44s36-14 38-44"/><ellipse class="dr" cx="144" cy="56" rx="24" ry="6"/><path class="dr" d="M120 56l3 58c7 6 35 6 42 0l3-58"/><path class="dr" d="M167 72c14 0 18 8 16 17-2 10-10 14-18 13"/></svg>'];
+const CAT=[2,3,4,1];/* 1 = set (shown first) */
 /* shop: set a price (EGP) to open a piece for ordering; 0 = coming soon. IMG = photo file, '' = line drawing */
-const PRICE=[0,0,0],IMG=['','',''],DESC={en:['','',''],ar:['','','']};
+const PRICE=[0,0,0,0],IMG=['','','',''],DESC={en:['','','',''],ar:['','','','']};
 const WA='';
 const ORDER_FORM='https://docs.google.com/forms/d/e/1FAIpQLSfZ5YT0g474tIpaK3tqJOWD5k0ZxiwWxTAzCL9x0E8GDCoqig/formResponse',ORDER_ENTRY='entry.1567132108',ORDER_MAIL='entry.1221301268';/* orders also land in a Google Form: its formResponse URL + entry id of one paragraph question. Empty = order opens in WhatsApp instead *//* WhatsApp number for orders, international format without + e.g. 2010xxxxxxxx */
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSd__GC4pW5sECyb_TghhNLITy3qzJ0-zvfbpvzvvKkv1pjT7A/formResponse';
@@ -433,7 +435,7 @@ function render(){
  const m=t.mq.map(x=>`<span>${x}</span><span>·</span>`).join('');$('#mq1').innerHTML=m+m+m+m;
  const b=t.big.map((x,i)=>`<span class="${i?'':'o'}">${x}</span><span>—</span>`).join('');$('#mq2').innerHTML=b+b+b;
  $('#cats').innerHTML=t.cats.map((c,i)=>`<button class="${i?'':'on'}" data-c="${i}">${c}</button>`).join('');
- $('#grid').innerHTML=t.items.map((n,i)=>{const on=PRICE[i]>0&&WA;return `<a class="p" href="${on?'#':'#wait'}" data-c="${CAT[i]}" data-i="${i}"><div class="im">${on?'':`<span class="tag">${t.soon}</span>`}${IMG[i]?`<img src="${IMG[i]}" alt="${n}">`:ART[i]}<span class="ov">${on?t.view:t.notify}</span></div><div class="meta"><h3>${n}</h3><span class="num">0${i+1}</span></div><div class="${on?'price':'soon'}">${on?PRICE[i].toLocaleString()+' '+t.cur:t.name_soon}</div></a>`}).join('');
+ $('#grid').innerHTML=t.items.map((n,i)=>{const on=PRICE[i]>0&&WA;return `<a class="p" href="${on?'#':'#wait'}" data-c="${CAT[i]}" data-i="${i}"${CAT[i]===1?' style="order:-1"':''}><div class="im">${on?'':`<span class="tag">${t.soon}</span>`}${IMG[i]?`<img src="${IMG[i]}" alt="${n}">`:ART[i]}<span class="ov">${on?t.view:t.notify}</span></div><div class="meta"><h3>${n}</h3><span class="num">0${i+1}</span></div>${CAT[i]===1?`<p class="inc">${t.set_inc}</p>`:''}<div class="${on?'price':'soon'}">${on?PRICE[i].toLocaleString()+' '+t.cur:t.name_soon}</div></a>`}).join('');
  $$('.p').forEach(p=>{const i=+p.dataset.i;if(PRICE[i]>0&&WA)p.onclick=e=>{e.preventDefault();openPV(i)}});
  $$('#cats button').forEach(bt=>bt.onclick=()=>{$$('#cats button').forEach(x=>x.classList.toggle('on',x===bt));const c=+bt.dataset.c;$$('.p').forEach(p=>{const show=!c||+p.dataset.c===c;if(window.gsap){gsap.to(p,{autoAlpha:show?1:.18,scale:show?1:.97,duration:.5})}else p.style.opacity=show?1:.18})});
 }
@@ -454,7 +456,7 @@ function cartT(v){body.classList.toggle('cart-open',v)}
 drawCart();
 let PVI=0,PVQ=1;
 function openPV(i){const t=T[L];PVI=i;PVQ=1;$('#pvQ').textContent=1;$('#pvIm').innerHTML=IMG[i]?`<img src="${IMG[i]}" alt="${t.items[i]}">`:ART[i];
- $('#pvNum').textContent='N° 0'+(i+1);$('#pvName').textContent=t.items[i];$('#pvPr').textContent=PRICE[i].toLocaleString()+' '+t.cur;$('#pvDs').textContent=DESC[L][i]||'';$('#pvDs').style.display=DESC[L][i]?'':'none';body.classList.add('pv-open')}
+ $('#pvNum').textContent='N° 0'+(i+1);$('#pvName').textContent=t.items[i];$('#pvPr').textContent=PRICE[i].toLocaleString()+' '+t.cur;const ds=DESC[L][i]||(CAT[i]===1?t.set_inc:'');$('#pvDs').textContent=ds;$('#pvDs').style.display=ds?'':'none';body.classList.add('pv-open')}
 const closePV=()=>body.classList.remove('pv-open');
 $('#pvX').onclick=closePV;
 const polT=v=>body.classList.toggle('pol-open',v);$$('[data-pol]').forEach(b=>b.onclick=()=>polT(true));$('#polX').onclick=()=>polT(false);$('#pol').onclick=e=>{if(e.target.id==='pol')polT(false)};addEventListener('keydown',e=>{if(e.key==='Escape')polT(false)});$('#pv').onclick=e=>{if(e.target.id==='pv')closePV()};addEventListener('keydown',e=>{if(e.key==='Escape')closePV()});
