@@ -420,7 +420,7 @@ const CAT=[1,2,3];
 /* shop: set a price (EGP) to open a piece for ordering; 0 = coming soon. IMG = photo file, '' = line drawing */
 const PRICE=[0,0,0],IMG=['','',''],DESC={en:['','',''],ar:['','','']};
 const WA='';
-const ORDER_FORM='',ORDER_ENTRY='';/* orders also land in a Google Form: its formResponse URL + entry id of one paragraph question. Empty = order opens in WhatsApp instead *//* WhatsApp number for orders, international format without + e.g. 2010xxxxxxxx */
+const ORDER_FORM='https://docs.google.com/forms/d/e/1FAIpQLSfZ5YT0g474tIpaK3tqJOWD5k0ZxiwWxTAzCL9x0E8GDCoqig/formResponse',ORDER_ENTRY='entry.1567132108',ORDER_MAIL='entry.1221301268';/* orders also land in a Google Form: its formResponse URL + entry id of one paragraph question. Empty = order opens in WhatsApp instead *//* WhatsApp number for orders, international format without + e.g. 2010xxxxxxxx */
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSd__GC4pW5sECyb_TghhNLITy3qzJ0-zvfbpvzvvKkv1pjT7A/formResponse';
 let L=localStorage.getItem('orvak_lang')||((navigator.languages||[navigator.language||'en'])[0].toLowerCase().startsWith('ar')?'ar':'en');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -470,7 +470,7 @@ $('#ckf').addEventListener('submit',e=>{e.preventDefault();const t=T[L],f=e.targ
  const msg=[t.m_hi,`${t.m_no}: ${no}`,...ks.map(k=>`• ${t.items[k]} ×${CART[k]} = ${(CART[k]*PRICE[k]).toLocaleString()} ${t.cur}`),`${t.m_tot}: ${tot.toLocaleString()} ${t.cur}`,'',
   `${t.m_name}: ${v('n')}`,`${t.m_phone}: ${v('ph')}`,v('mail')?`${t.m_mail}: ${v('mail')}`:null,`${t.m_gov}: ${v('gov')}`,`${t.m_city}: ${v('area')}`,`${t.m_addr}: ${v('addr')}`,v('mark')?`${t.m_mark}: ${v('mark')}`:null,`${t.m_pay}: ${t['p'+f.pay.value]}`,v('note')?`${t.m_note}: ${v('note')}`:null].filter(x=>x!==null).join('\n');
  const wa='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
- if(ORDER_FORM){const d=new URLSearchParams();d.append(ORDER_ENTRY,msg);fetch(ORDER_FORM,{method:'POST',mode:'no-cors',body:d}).catch(()=>{})}else window.open(wa,'_blank');
+ if(ORDER_FORM){const d=new URLSearchParams();d.append(ORDER_ENTRY,msg);if(v('mail'))d.append(ORDER_MAIL,v('mail'));fetch(ORDER_FORM,{method:'POST',mode:'no-cors',body:d}).catch(()=>{})}else window.open(wa,'_blank');
  $('#tyH').textContent=t.ty_h+v('n').split(' ')[0];$('#tyNo').innerHTML=t.ty_no+'<bdi>'+no+'</bdi>';$('#tyT').textContent=t.ty_p+(f.pay.value!=='0'?t.ty_pay:'');
  $('#tySum').innerHTML=sumHTML();$('#tyWa').href=wa;
  CART={};saveCart();e.target.reset();body.classList.remove('ck-open');body.classList.add('ty-open');$('#ty').scrollTop=0});$('#cartBtn').onclick=()=>cartT(true);$('#cartX').onclick=$('#shade').onclick=$('#cartGo').onclick=()=>cartT(false);
